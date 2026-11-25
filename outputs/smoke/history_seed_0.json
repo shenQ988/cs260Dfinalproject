@@ -1,0 +1,19 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 2.23248291015625,
+    "train_accuracy": 0.29248046875,
+    "loss": 2.287839483642578,
+    "overall_accuracy": 0.13580000400543213,
+    "balanced_group_accuracy": 0.31391972303390503,
+    "worst_group_accuracy": 0.08708003908395767,
+    "group_AA_accuracy": 0.5,
+    "group_AC_accuracy": 0.35333332419395447,
+    "group_CA_accuracy": 0.3152654767036438,
+    "group_CC_accuracy": 0.08708003908395767,
+    "group_AA_count": 100,
+    "group_AC_count": 900,
+    "group_CA_count": 904,
+    "group_CC_count": 8096
+  }
+]

@@ -1,0 +1,13 @@
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/*.tar.gz
+data/multi_color_mnist/
+data/original_mnist/
+outputs/checkpoints/
+outputs/selection/checkpoints/
+outputs/jtt/checkpoints/
+outputs/interventions/checkpoints/
+

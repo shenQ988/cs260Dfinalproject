@@ -1,0 +1,127 @@
+{
+  "best_exploratory_upweight_factor": 50.0,
+  "jtt": {
+    "overall_accuracy": {
+      "mean": 0.40976666410764057,
+      "std": 0.00782574344308798
+    },
+    "balanced_group_accuracy": {
+      "mean": 0.7548616528511047,
+      "std": 0.005509257845591569
+    },
+    "worst_group_accuracy": {
+      "mean": 0.3024538854757945,
+      "std": 0.008811895443807241
+    },
+    "group_AA_accuracy": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "group_AC_accuracy": {
+      "mean": 0.7903703649838766,
+      "std": 0.01646378852933478
+    },
+    "group_CA_accuracy": {
+      "mean": 0.9266224106152853,
+      "std": 0.015962288926959927
+    },
+    "group_CC_accuracy": {
+      "mean": 0.3024538854757945,
+      "std": 0.008811895443807241
+    }
+  },
+  "erm": {
+    "overall_accuracy": {
+      "mean": 0.3096666634082794,
+      "std": 0.02613622273586337
+    },
+    "balanced_group_accuracy": {
+      "mean": 0.7325945297876993,
+      "std": 0.014522112660664527
+    },
+    "worst_group_accuracy": {
+      "mean": 0.1745718022187551,
+      "std": 0.029290879502056305
+    },
+    "group_AA_accuracy": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "group_AC_accuracy": {
+      "mean": 0.9788888891537985,
+      "std": 0.003271035171022949
+    },
+    "group_CA_accuracy": {
+      "mean": 0.7769174178441366,
+      "std": 0.02890724976823207
+    },
+    "group_CC_accuracy": {
+      "mean": 0.1745718022187551,
+      "std": 0.029290879502056305
+    }
+  },
+  "hard_prune": {
+    "overall_accuracy": {
+      "mean": 0.17346666753292084,
+      "std": 0.005436499151538153
+    },
+    "balanced_group_accuracy": {
+      "mean": 0.5263466636339823,
+      "std": 0.003415835926964984
+    },
+    "worst_group_accuracy": {
+      "mean": 0.08864459643761317,
+      "std": 0.009259899360689031
+    },
+    "group_AA_accuracy": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "group_AC_accuracy": {
+      "mean": 0.5337037046750387,
+      "std": 0.035385385950289575
+    },
+    "group_CA_accuracy": {
+      "mean": 0.48303834597269696,
+      "std": 0.02168315652763291
+    },
+    "group_CC_accuracy": {
+      "mean": 0.08864459643761317,
+      "std": 0.009259899360689031
+    }
+  },
+  "identification_diagnostics": {
+    "0": {
+      "error_count": 581,
+      "error_fraction": 0.009683333333333334,
+      "error_groups": {
+        "AA": 7,
+        "AC": 196,
+        "CA": 353,
+        "CC": 25
+      }
+    },
+    "1": {
+      "error_count": 618,
+      "error_fraction": 0.0103,
+      "error_groups": {
+        "AA": 17,
+        "AC": 182,
+        "CA": 395,
+        "CC": 24
+      }
+    },
+    "2": {
+      "error_count": 636,
+      "error_fraction": 0.0106,
+      "error_groups": {
+        "AA": 2,
+        "AC": 178,
+        "CA": 431,
+        "CC": 25
+      }
+    }
+  },
+  "implementation_note": "Compute-matched weighted-loss JTT; each final model uses the same epochs and batches as ERM.",
+  "validation_note": "Upweight factor was screened on the evaluation split; reserve a separate validation set for confirmatory results."
+}

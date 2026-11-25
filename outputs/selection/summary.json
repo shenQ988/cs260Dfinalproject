@@ -1,0 +1,188 @@
+{
+  "best_exploratory_ratio": 0.5,
+  "hard": {
+    "overall_accuracy": {
+      "mean": 0.17346666753292084,
+      "std": 0.005436499151538153
+    },
+    "balanced_group_accuracy": {
+      "mean": 0.5263466636339823,
+      "std": 0.003415835926964984
+    },
+    "worst_group_accuracy": {
+      "mean": 0.08864459643761317,
+      "std": 0.009259899360689031
+    },
+    "group_AA_accuracy": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "group_AC_accuracy": {
+      "mean": 0.5337037046750387,
+      "std": 0.035385385950289575
+    },
+    "group_CA_accuracy": {
+      "mean": 0.48303834597269696,
+      "std": 0.02168315652763291
+    },
+    "group_CC_accuracy": {
+      "mean": 0.08864459643761317,
+      "std": 0.009259899360689031
+    }
+  },
+  "random": {
+    "overall_accuracy": {
+      "mean": 0.24473333358764648,
+      "std": 0.02168322872908321
+    },
+    "balanced_group_accuracy": {
+      "mean": 0.6624089479446411,
+      "std": 0.022338637012866137
+    },
+    "worst_group_accuracy": {
+      "mean": 0.1195652186870575,
+      "std": 0.01892444036142652
+    },
+    "group_AA_accuracy": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "group_AC_accuracy": {
+      "mean": 0.962592601776123,
+      "std": 0.012081112474181017
+    },
+    "group_CA_accuracy": {
+      "mean": 0.5674778819084167,
+      "std": 0.07291381807320169
+    },
+    "group_CC_accuracy": {
+      "mean": 0.1195652186870575,
+      "std": 0.01892444036142652
+    }
+  },
+  "erm": {
+    "overall_accuracy": {
+      "mean": 0.3096666634082794,
+      "std": 0.02613622273586337
+    },
+    "balanced_group_accuracy": {
+      "mean": 0.7325945297876993,
+      "std": 0.014522112660664527
+    },
+    "worst_group_accuracy": {
+      "mean": 0.1745718022187551,
+      "std": 0.029290879502056305
+    },
+    "group_AA_accuracy": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "group_AC_accuracy": {
+      "mean": 0.9788888891537985,
+      "std": 0.003271035171022949
+    },
+    "group_CA_accuracy": {
+      "mean": 0.7769174178441366,
+      "std": 0.02890724976823207
+    },
+    "group_CC_accuracy": {
+      "mean": 0.1745718022187551,
+      "std": 0.029290879502056305
+    }
+  },
+  "selection_diagnostics": {
+    "group_mean_difficulty": {
+      "AA": 0.00472257100045681,
+      "AC": 0.20523202419281006,
+      "CA": 0.8267609477043152,
+      "CC": 1.262385368347168
+    },
+    "selections": {
+      "hard_0.10": {
+        "kept": {
+          "AA": 53692,
+          "AC": 298,
+          "CA": 11,
+          "CC": 0
+        },
+        "removed": {
+          "AA": 2738,
+          "AC": 2674,
+          "CA": 562,
+          "CC": 25
+        }
+      },
+      "random_0.10": {
+        "kept": {
+          "AA": 50769,
+          "AC": 2702,
+          "CA": 508,
+          "CC": 22
+        },
+        "removed": {
+          "AA": 5661,
+          "AC": 270,
+          "CA": 65,
+          "CC": 3
+        }
+      },
+      "hard_0.25": {
+        "kept": {
+          "AA": 44861,
+          "AC": 133,
+          "CA": 5,
+          "CC": 0
+        },
+        "removed": {
+          "AA": 11569,
+          "AC": 2839,
+          "CA": 568,
+          "CC": 25
+        }
+      },
+      "random_0.25": {
+        "kept": {
+          "AA": 42357,
+          "AC": 2218,
+          "CA": 404,
+          "CC": 20
+        },
+        "removed": {
+          "AA": 14073,
+          "AC": 754,
+          "CA": 169,
+          "CC": 5
+        }
+      },
+      "hard_0.50": {
+        "kept": {
+          "AA": 29953,
+          "AC": 47,
+          "CA": 0,
+          "CC": 0
+        },
+        "removed": {
+          "AA": 26477,
+          "AC": 2925,
+          "CA": 573,
+          "CC": 25
+        }
+      },
+      "random_0.50": {
+        "kept": {
+          "AA": 28235,
+          "AC": 1478,
+          "CA": 274,
+          "CC": 13
+        },
+        "removed": {
+          "AA": 28195,
+          "AC": 1494,
+          "CA": 299,
+          "CC": 12
+        }
+      }
+    }
+  },
+  "note": "Ratio was screened on the evaluation split; use a separate validation split for confirmatory results."
+}
