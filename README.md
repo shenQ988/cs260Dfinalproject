@@ -204,3 +204,62 @@ replacement distribution, not a guarantee of invariance. `outputs/interventions/
 contains per-seed CSVs, summaries, checkpoints, and figures. See
 `PROJECT_STORY.md` for the presentation narrative and limitations.
 
+
+## Held-out test set (QMNIST)
+
+The DebiAN `valid` split was used to choose the hard-pruning ratio and the JTT
+weight, so it is a validation set. Its digits are the official MNIST test
+digits, so recoloring them would not give a fresh test set either.
+`make_qmnist_test.py` builds a held-out test set from the 50,000 QMNIST
+`test50k` digits, which are not in MNIST but come from the same source and
+preprocessing (Yadav & Bottou, 2019). Each side's color label is drawn
+independently and uniformly, RGB values come from DebiAN's own palette, and
+pixels use DebiAN's exact construction, `min(digit + color, 255)` per half.
+The script checks that this construction reproduces every DebiAN `valid`
+image exactly and that no QMNIST digit is pixel-identical to an MNIST image.
+Groups: AA 503, AC 4,463, CA 4,481, CC 40,553.
+
+```bash
+python -c 'from torchvision.datasets import QMNIST; QMNIST("data/qmnist", what="test50k", download=True)'
+python make_qmnist_test.py
+python evaluate_qmnist_test.py --retrain-missing
+```
+
+`evaluate_qmnist_test.py` only evaluates; no setting is tuned on the test set.
+Only ERM checkpoints are committed, so `--retrain-missing` retrains the other
+models with the original code, the saved JTT error masks and the saved
+difficulty scores, into `outputs/qmnist_test/retrained/` (git-ignored). A
+reconstruction check colors QMNIST's copy of the MNIST test digits with the
+exact `valid` colors: ERM accuracy changes by at most 0.02 points, so QMNIST's
+reconstructed pixels do not shift results.
+
+### Test results
+
+Mean ± sample standard deviation (ddof=1) over seeds 0, 1, 2. The `valid`
+column uses the evaluated checkpoints, so retrained models differ slightly
+from the tables above.
+
+| Method | Valid worst group | **Test worst group** | Test overall | Test balanced |
+|---|---:|---:|---:|---:|
+| ERM | 17.46 ± 3.59 | **16.82 ± 3.41** | 30.23 ± 3.07 | 72.79 ± 1.72 |
+| Hard pruning 50% | 8.86 ± 1.13 | **8.46 ± 0.98** | 17.00 ± 0.59 | 52.64 ± 0.35 |
+| Random pruning 50% | 11.89 ± 2.36 | **10.97 ± 2.21** | 23.53 ± 2.70 | 65.85 ± 3.10 |
+| JTT weight 50 | 30.19 ± 1.48 | **29.64 ± 1.75** | 40.28 ± 1.43 | 74.96 ± 0.66 |
+| Left color randomized | 72.78 ± 1.87 | **72.93 ± 1.83** | 75.66 ± 1.59 | 86.48 ± 0.74 |
+| Right color randomized | 27.44 ± 5.82 | **26.82 ± 5.41** | 34.17 ± 4.84 | 63.65 ± 2.61 |
+| Both colors randomized | 96.93 ± 0.13 | **95.29 ± 0.94** | 96.88 ± 0.14 | 96.54 ± 0.13 |
+| JTT + both randomized | 93.07 ± 1.11 | **92.71 ± 0.80** | 94.45 ± 0.30 | 94.09 ± 0.14 |
+
+Test group accuracy (%):
+
+| Method | AA | AC | CA | CC |
+|---|---:|---:|---:|---:|
+| ERM | 100.00 | 97.83 | 76.49 | 16.82 |
+| JTT weight 50 | 99.93 | 79.61 | 90.67 | 29.64 |
+| Both colors randomized | 95.29 | 96.80 | 97.19 | 96.88 |
+
+Every method scores within about 1.6 points of its `valid` result and the
+ranking is unchanged, so tuning on `valid` did not noticeably inflate the
+reported numbers. The JTT shortcut shift also holds: CA rises and AC falls
+relative to ERM. For both-color randomization the worst group on test is AA
+(503 examples), not CC.
