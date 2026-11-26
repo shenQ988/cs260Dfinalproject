@@ -25,8 +25,12 @@ class MultiColorMNIST(Dataset):
         right_skew: float = 0.05,
         severity: int = 4,
     ) -> None:
-        if split not in {"train", "valid"}:
-            raise ValueError(f"split must be 'train' or 'valid', got {split!r}")
+        # "qmnist_test" is not part of the DebiAN release; build it with
+        # make_qmnist_test.py. It is the held-out test set for final numbers.
+        if split not in {"train", "valid", "qmnist_test"}:
+            raise ValueError(
+                f"split must be 'train', 'valid' or 'qmnist_test', got {split!r}"
+            )
 
         folder = (
             Path(root)

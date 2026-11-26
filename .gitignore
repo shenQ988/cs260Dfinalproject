@@ -11,3 +11,5 @@ outputs/selection/checkpoints/
 outputs/jtt/checkpoints/
 outputs/interventions/checkpoints/
 
+data/qmnist/
+outputs/qmnist_test/retrained/
