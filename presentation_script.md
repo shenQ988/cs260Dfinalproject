@@ -1,16 +1,17 @@
 # Presentation Script: When Models Have More Than One Shortcut
 
-A word-for-word script for the 15-slide deck. At a normal speaking pace (about
-140 words a minute), each speaker's part takes roughly 2 minutes, so the whole
-talk fits in 10 minutes.
+A word-for-word script for the 18-slide deck. At a normal speaking pace (about
+140 words a minute), the talk runs about 11 minutes. The three QMNIST slides
+(7, 8 and 16) add about a minute: if you need to fit 10 minutes, shorten the
+related-work slide or skip slide 8 and summarize it in one sentence.
 
 | Speaker | Slides | Content |
 |---|---|---|
 | 1 | 1–3 | Title, problem, dataset |
-| 2 | 4–6 | Our idea, related work, setup |
-| 3 | 7–9 | Baseline, hard-example pruning, JTT |
-| 4 | 10–12 | Shortcut shift, color randomization, weight pruning |
-| 5 | 13–15 | Summary, limitations and plan, takeaways |
+| 2 | 4–8 | Our idea, related work, setup, held-out QMNIST test set |
+| 3 | 9–11 | Baseline, hard-example pruning, JTT |
+| 4 | 12–14 | Shortcut shift, color randomization, weight pruning |
+| 5 | 15–18 | Summary, test-set check, limitations and plan, takeaways |
 
 ---
 
@@ -56,7 +57,7 @@ talk fits in 10 minutes.
 
 ---
 
-## Speaker 2: slides 4–6 (about 2 min)
+## Speaker 2: slides 4–8 (about 3 min)
 
 ### Slide 4: Our idea
 
@@ -99,11 +100,39 @@ talk fits in 10 minutes.
 > slightly different pixels don't change the results: the difference was at
 > most 0.02 percentage points.
 
+### Slide 7: Why we needed a new test set
+
+> Here is a problem we found in our own setup. The dataset only comes with a
+> training split and a validation split. We used the validation split to
+> choose settings, like the pruning ratio and the JTT weight, and then
+> reported our results on that same split. Numbers measured on data you tuned
+> on can look better than they really are.
+>
+> Recoloring those same 10,000 digits wouldn't fix it, because the model would
+> still be tested on the handwriting we tuned on. So we used QMNIST. It's a
+> reconstruction of the original pool MNIST's test set came from, and it
+> includes 50,000 handwritten digits that never appeared in MNIST.
+
+### Slide 8: How we built and checked it
+
+> We built the new test set with exactly the same recipe as the original
+> dataset. Take a QMNIST digit. Pick a random color label for the left side
+> and, separately, for the right side, so the colors tell you nothing about
+> the digit. Look up that label's real RGB value in the dataset's own palette,
+> and add it to the digit, capped at full brightness.
+>
+> We checked it four ways. The same recipe rebuilds every validation image
+> pixel for pixel. None of the new digits is a copy of an MNIST image.
+> QMNIST's pixels are slightly different from MNIST's, but that changes ERM's
+> accuracy by at most 0.02 points. And because the set is five times bigger,
+> even the smallest group has 503 images, so worst-group accuracy is more
+> reliable.
+
 ---
 
-## Speaker 3: slides 7–9 (about 2 min)
+## Speaker 3: slides 9–11 (about 2 min)
 
-### Slide 7: Baseline
+### Slide 9: Baseline
 
 > Let's start with the baseline, standard training, which we call ERM. It gets
 > 99.6% training accuracy. But on test images where both colors are wrong, it
@@ -113,7 +142,7 @@ talk fits in 10 minutes.
 > gets 97.8% right. When only the right color agrees, just 76.5%. So it leans
 > mostly on the stronger, left shortcut.
 
-### Slide 8: Hard-example pruning
+### Slide 10: Hard-example pruning
 
 > Our first approach was to remove the hardest training examples. It
 > backfired.
@@ -127,7 +156,7 @@ talk fits in 10 minutes.
 > So worst-group accuracy halves, from 16.8% to 8.5%. That's even worse than
 > removing the same number of images at random, which gives 11%.
 
-### Slide 9: JTT
+### Slide 11: JTT
 
 > Our second approach, JTT, uses the same insight in the opposite direction.
 > Step one: train a model for one epoch. It mostly learns color. Step two:
@@ -142,9 +171,9 @@ talk fits in 10 minutes.
 
 ---
 
-## Speaker 4: slides 10–12 (about 2 min)
+## Speaker 4: slides 12–14 (about 2 min)
 
-### Slide 10: Which shortcut?
+### Slide 12: Which shortcut?
 
 > But JTT didn't remove the shortcuts. It moved the model from one to the
 > other.
@@ -159,7 +188,7 @@ talk fits in 10 minutes.
 > JTT reduced reliance on the strong left shortcut, but increased reliance on
 > the weaker right one. That's the Whac-A-Mole effect, measured directly.
 
-### Slide 11: Randomization
+### Slide 13: Randomization
 
 > Our third approach is to remove a shortcut directly, by giving the
 > background random colors during training.
@@ -175,7 +204,7 @@ talk fits in 10 minutes.
 > rarely possible, so we treat it as an upper bound. Adding JTT on top didn't
 > help, at 92.7%.
 
-### Slide 12: Weight pruning
+### Slide 14: Weight pruning
 
 > Finally, compression. We set the smallest 50% of the model's weights to
 > zero, with no retraining, and measured again.
@@ -188,9 +217,9 @@ talk fits in 10 minutes.
 
 ---
 
-## Speaker 5: slides 13–15 (about 2 min)
+## Speaker 5: slides 15–18 (about 2.5 min)
 
-### Slide 13: Summary
+### Slide 15: Summary
 
 > Here's everything on the held-out test set. Orange is worse than the
 > baseline, gray is the baseline and the random-pruning control, blue is
@@ -204,7 +233,16 @@ talk fits in 10 minutes.
 > result, with the same ranking. So choosing settings on the validation split
 > didn't inflate our numbers.
 
-### Slide 14: Limitations and plan
+### Slide 16: Results hold on the held-out test set
+
+> Here's the check that our numbers are trustworthy. This table compares each
+> method's worst-group accuracy on the validation split and on the new test
+> set. Every method is within 1.6 points, and the order of the methods is
+> exactly the same. Test scores are slightly lower, which is normal for unseen
+> data, but every conclusion holds: hard pruning hurts, JTT helps, and
+> randomizing both colors works best.
+
+### Slide 17: Limitations and plan
 
 > There are limitations. We used one small CNN on synthetic data, three seeds,
 > and randomization requires knowing the shortcuts.
@@ -217,7 +255,7 @@ talk fits in 10 minutes.
 > only part of the training images, which is more realistic. And fourth, test
 > pruning at higher sparsity, with fine-tuning, for each group.
 
-### Slide 15: Takeaways
+### Slide 18: Takeaways
 
 > To wrap up, three takeaways. One: deleting hard examples deletes the
 > counterexamples you need. Two: reweighting them helps, but can move the
