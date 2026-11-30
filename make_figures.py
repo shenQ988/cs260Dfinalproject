@@ -177,12 +177,85 @@ def erm_training_curve():
     save(fig, "4_erm_training_curve.png")
 
 
+TEST_METHODS = [
+    ("hard", "Hard pruning 50%"),
+    ("random", "Random pruning 50%"),
+    ("erm", "ERM (baseline)"),
+    ("right", "Right color randomized"),
+    ("jtt", "JTT weight 50"),
+    ("left", "Left color randomized"),
+    ("combined", "JTT + both randomized"),
+    ("both", "Both colors randomized"),
+]
+
+
+def test_accuracy():
+    summary = json.loads(Path("outputs/qmnist_test/summary.json").read_text())["qmnist_test"]
+    names = [label for _, label in TEST_METHODS]
+    y = np.arange(len(TEST_METHODS))
+    height = 0.38
+
+    fig, ax = plt.subplots(figsize=(10, 6.2))
+    for offset, metric, label, color in (
+        (-height / 2 - 0.01, "worst_group_accuracy", "Worst-group accuracy", BLUE),
+        (height / 2 + 0.01, "overall_accuracy", "Overall accuracy", ORANGE),
+    ):
+        means = [summary[m][metric]["mean"] * 100 for m, _ in TEST_METHODS]
+        stds = [summary[m][metric]["std"] * 100 for m, _ in TEST_METHODS]
+        ax.barh(y + offset, means, height, xerr=stds, color=color, label=label,
+                error_kw={"ecolor": INK, "elinewidth": 1, "capsize": 3})
+        for yy, v, sd in zip(y + offset, means, stds):
+            ax.text(v + sd + 1.2, yy, f"{v:.1f}%", va="center", fontsize=11, color=INK)
+    ax.set_yticks(y, names, fontsize=12, color=INK)
+    ax.set_xlim(0, 110)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Accuracy on the held-out QMNIST test set (%)")
+    ax.set_title("Held-out test accuracy for every method", pad=40)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2)
+    style_axis(ax, grid_axis="x")
+    fig.text(0.01, -0.03, "50,000 QMNIST digits never used for tuning. Mean ± sample std over 3 seeds.",
+             fontsize=11, color=BODY)
+    save(fig, "5_test_accuracy.png")
+
+
+def test_group_table():
+    summary = json.loads(Path("outputs/qmnist_test/summary.json").read_text())["qmnist_test"]
+    values = np.array([[summary[m][f"group_{g}_accuracy"]["mean"] * 100 for g in GROUPS]
+                       for m, _ in TEST_METHODS])
+    from matplotlib.colors import LinearSegmentedColormap
+
+    cmap = LinearSegmentedColormap.from_list("blues", ["#EEF2F8", "#9DB4D9", BLUE, "#1B3A6E"])
+    fig, ax = plt.subplots(figsize=(9, 6.2))
+    ax.imshow(values, cmap=cmap, vmin=0, vmax=100, aspect="auto")
+    for i in range(values.shape[0]):
+        for j in range(values.shape[1]):
+            v = values[i, j]
+            ax.text(j, i, f"{v:.1f}", ha="center", va="center", fontsize=13,
+                    color="#F5F3EE" if v > 60 else INK, fontweight="bold" if j == values[i].argmin() else "normal")
+    ax.set_xticks(range(4), ["AA\nboth match", "AC\nleft matches", "CA\nright matches", "CC\nneither"],
+                  fontsize=12, color=INK)
+    ax.xaxis.tick_top()
+    ax.set_yticks(range(len(TEST_METHODS)), [label for _, label in TEST_METHODS], fontsize=12, color=INK)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_xticks(np.arange(-0.5, 4, 1), minor=True)
+    ax.set_yticks(np.arange(-0.5, len(TEST_METHODS), 1), minor=True)
+    ax.grid(which="minor", color=PAPER, linewidth=3)
+    ax.tick_params(which="both", length=0)
+    ax.set_title("Test accuracy (%) for each group", pad=16)
+    fig.text(0.01, 0.0, "Held-out QMNIST test set, mean of 3 seeds. Darker = higher accuracy. Bold = each method's worst group.",
+             fontsize=11, color=BODY)
+    save(fig, "6_test_group_accuracy.png")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     repaint_flips()
     difficulty_by_group()
     randomization_groups()
     erm_training_curve()
+    test_accuracy()
+    test_group_table()
     print(f"wrote {len(list(OUT.glob('*.png')))} figures to {OUT}")
 
 
