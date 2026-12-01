@@ -1,0 +1,46 @@
+{
+  "eval_split": "qmnist_test",
+  "separation_epochs": 1,
+  "spare": {
+    "overall_accuracy": {
+      "mean": 0.5102799932161967,
+      "std": 0.022074885199039794
+    },
+    "balanced_group_accuracy": {
+      "mean": 0.8115688761075338,
+      "std": 0.011835163800143416
+    },
+    "worst_group_accuracy": {
+      "mean": 0.4145110547542572,
+      "std": 0.024797810561208763
+    },
+    "group_AA_accuracy": {
+      "mean": 0.9973492423693339,
+      "std": 0.003748737391851966
+    },
+    "group_AC_accuracy": {
+      "mean": 0.9637762308120728,
+      "std": 0.007366558095546067
+    },
+    "group_CA_accuracy": {
+      "mean": 0.8706389864285787,
+      "std": 0.01579099212866073
+    },
+    "group_CC_accuracy": {
+      "mean": 0.4145110547542572,
+      "std": 0.024797810561208763
+    }
+  },
+  "mean_sampling_share_and_recall_by_group": {
+    "mass_AA": 0.04003009405518083,
+    "mass_AC": 0.7644648521868281,
+    "mass_CA": 0.18577540394189343,
+    "mass_CC": 0.009729649816097516,
+    "recall_AA": 0.9870518045956643,
+    "recall_AC": 0.6839389860924182,
+    "recall_CA": 0.8004653868528214,
+    "recall_CC": 0.9466666666666667
+  },
+  "implementation_note": "SPARE following Algorithm 1 of Yang et al. 2024: ERM for the separation epochs, per-digit k-means on last-layer outputs with the cluster count chosen by silhouette analysis, p_i proportional to (1 / cluster size)^lambda with lambda from the silhouette score, then the same model continues on resampled batches. Adam instead of the paper's SGD, to match our ERM and JTT runs.",
+  "validation_note": "No hyperparameter was tuned on the evaluation split. The separation epoch defaults to 1; if it is changed, choose it on valid and run qmnist_test once."
+}
