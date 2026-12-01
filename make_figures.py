@@ -248,8 +248,37 @@ def test_group_table():
     save(fig, "6_test_group_accuracy.png")
 
 
+def summary_worst_group():
+    """Slide 15: worst-group test accuracy, colored relative to the ERM baseline."""
+    summary = json.loads(Path("outputs/qmnist_test/summary.json").read_text())["qmnist_test"]
+    names = [label for _, label in TEST_METHODS]
+    values = [summary[m]["worst_group_accuracy"]["mean"] * 100 for m, _ in TEST_METHODS]
+    base = summary["erm"]["worst_group_accuracy"]["mean"] * 100
+    colors = [GRAY if m in ("erm", "random") else (ORANGE if v < base else BLUE)
+              for (m, _), v in zip(TEST_METHODS, values)]
+
+    fig, ax = plt.subplots(figsize=(11, 5.6))
+    y = np.arange(len(names))
+    ax.barh(y, values, 0.62, color=colors)
+    for yy, v in zip(y, values):
+        ax.text(v + 1.2, yy, f"{v:.1f}%", va="center", fontsize=13, color=INK, fontweight="bold")
+    ax.set_yticks(y, names, fontsize=13, color=INK)
+    ax.set_xlim(0, 105)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Worst-group accuracy on the held-out QMNIST test set (%)")
+    from matplotlib.patches import Patch
+
+    handles = [Patch(color=c, label=l) for c, l in (
+        (ORANGE, "below baseline"), (GRAY, "baseline and size control"), (BLUE, "above baseline"))]
+    ax.legend(handles=handles, frameon=False, loc="lower right", fontsize=12)
+    style_axis(ax, grid_axis="x")
+    fig.text(0.01, -0.02, "50,000 held-out QMNIST digits, mean of 3 seeds.", fontsize=11, color=BODY)
+    save(fig, "7_summary_worst_group.png")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    summary_worst_group()
     repaint_flips()
     difficulty_by_group()
     randomization_groups()
