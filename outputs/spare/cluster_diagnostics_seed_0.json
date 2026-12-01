@@ -1,0 +1,103 @@
+[
+  {
+    "digit": 0,
+    "num_clusters": 2,
+    "silhouette": 0.7428703904151917,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      5771,
+      152
+    ]
+  },
+  {
+    "digit": 1,
+    "num_clusters": 2,
+    "silhouette": 0.8636365532875061,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      6457,
+      285
+    ]
+  },
+  {
+    "digit": 2,
+    "num_clusters": 3,
+    "silhouette": 0.29946690797805786,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      2030,
+      156,
+      3772
+    ]
+  },
+  {
+    "digit": 3,
+    "num_clusters": 2,
+    "silhouette": 0.7289863228797913,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      5885,
+      246
+    ]
+  },
+  {
+    "digit": 4,
+    "num_clusters": 2,
+    "silhouette": 0.8021295666694641,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      277,
+      5565
+    ]
+  },
+  {
+    "digit": 5,
+    "num_clusters": 2,
+    "silhouette": 0.7560005784034729,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      5194,
+      227
+    ]
+  },
+  {
+    "digit": 6,
+    "num_clusters": 2,
+    "silhouette": 0.7801604270935059,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      5647,
+      271
+    ]
+  },
+  {
+    "digit": 7,
+    "num_clusters": 2,
+    "silhouette": 0.7735808491706848,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      184,
+      6081
+    ]
+  },
+  {
+    "digit": 8,
+    "num_clusters": 2,
+    "silhouette": 0.7577451467514038,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      5675,
+      176
+    ]
+  },
+  {
+    "digit": 9,
+    "num_clusters": 2,
+    "silhouette": 0.7834362387657166,
+    "sampling_power": 2.0,
+    "cluster_sizes": [
+      208,
+      5741
+    ]
+  }
+]

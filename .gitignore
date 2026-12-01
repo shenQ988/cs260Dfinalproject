@@ -2,14 +2,18 @@
 .uv-cache/
 __pycache__/
 .pytest_cache/
+.DS_Store
 *.pyc
 data/*.tar.gz
 data/multi_color_mnist/
 data/original_mnist/
+data/.DS_Store
+dlhw/
 outputs/checkpoints/
 outputs/selection/checkpoints/
 outputs/jtt/checkpoints/
 outputs/interventions/checkpoints/
+outputs/spare/checkpoints/
 
 data/qmnist/
 outputs/qmnist_test/retrained/
