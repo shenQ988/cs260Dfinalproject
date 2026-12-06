@@ -1,0 +1,100 @@
+{
+  "repaint": {
+    "erm": {
+      "left_flips": 0.68206,
+      "right_flips": 0.4218,
+      "both_flips": 0.7966533333333333
+    },
+    "hard": {
+      "left_flips": 0.6917333333333332,
+      "right_flips": 0.6202266666666667,
+      "both_flips": 0.8522066666666667
+    },
+    "random": {
+      "left_flips": 0.7641066666666667,
+      "right_flips": 0.36483333333333334,
+      "both_flips": 0.8369733333333333
+    },
+    "jtt": {
+      "left_flips": 0.42272,
+      "right_flips": 0.5380133333333333,
+      "both_flips": 0.69344
+    },
+    "left": {
+      "left_flips": 0.07878666666666666,
+      "right_flips": 0.3109266666666667,
+      "both_flips": 0.32239333333333337
+    },
+    "right": {
+      "left_flips": 0.7485866666666666,
+      "right_flips": 0.09475333333333334,
+      "both_flips": 0.76076
+    },
+    "both": {
+      "left_flips": 0.01106,
+      "right_flips": 0.011006666666666665,
+      "both_flips": 0.016346666666666666
+    },
+    "combined": {
+      "left_flips": 0.020733333333333336,
+      "right_flips": 0.020146666666666663,
+      "both_flips": 0.030693333333333333
+    }
+  },
+  "worst_group_ci": {
+    "erm": {
+      "mean": 0.16816676119317106,
+      "ci_low": 0.16528164788466124,
+      "ci_high": 0.17125777788737373,
+      "seed_std": 0.03407504411237926
+    },
+    "hard": {
+      "mean": 0.08461355099088436,
+      "ci_low": 0.08242690635300307,
+      "ci_high": 0.08689061228515768,
+      "seed_std": 0.0098269585828269
+    },
+    "random": {
+      "mean": 0.10971650268373075,
+      "ci_low": 0.10725860807667334,
+      "ci_high": 0.11243763305632958,
+      "seed_std": 0.02209655649410449
+    },
+    "jtt": {
+      "mean": 0.2963940193491645,
+      "ci_low": 0.29271960972883226,
+      "ci_high": 0.3000682234770958,
+      "seed_std": 0.017482655821085075
+    },
+    "left": {
+      "mean": 0.7292514322820342,
+      "ci_low": 0.7240863411881784,
+      "ci_high": 0.7324131231677692,
+      "seed_std": 0.018304707578321023
+    },
+    "right": {
+      "mean": 0.2682086816429528,
+      "ci_low": 0.2635731649406158,
+      "ci_high": 0.2716118412941089,
+      "seed_std": 0.054128817873905305
+    },
+    "both": {
+      "mean": 0.9529489728296886,
+      "ci_low": 0.9350563286944996,
+      "ci_high": 0.9646637626107172,
+      "seed_std": 0.009395259694339176
+    },
+    "combined": {
+      "mean": 0.9271040424121934,
+      "ci_low": 0.9065606361829026,
+      "ci_high": 0.9409687791145341,
+      "seed_std": 0.00803469559508423
+    }
+  },
+  "note": "Held-out QMNIST test set (50,000 images). Repaint: share of predictions that change when only one side is repainted with a random color. CI: 95% percentile bootstrap over test images (stratified by group, 2000 resamples) of the seed-averaged worst-group accuracy; it reflects test-set sampling only, while seed_std reflects training randomness.",
+  "jtt_minus_erm": {
+    "mean": 0.12828580294100722,
+    "ci_low": 0.12514487214262818,
+    "ci_high": 0.13113723604501104
+  }
+}
