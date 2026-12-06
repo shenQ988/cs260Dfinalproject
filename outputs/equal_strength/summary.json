@@ -1,0 +1,215 @@
+{
+  "config": {
+    "left_skew": 0.05,
+    "right_skew": 0.05,
+    "epochs": 5,
+    "jtt_upweight": 50.0,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "jtt_error_groups": {
+    "0": {
+      "AA": 33,
+      "AC": 437,
+      "CA": 459,
+      "CC": 120
+    },
+    "1": {
+      "AA": 28,
+      "AC": 421,
+      "CA": 316,
+      "CC": 121
+    },
+    "2": {
+      "AA": 89,
+      "AC": 730,
+      "CA": 760,
+      "CC": 129
+    }
+  },
+  "methods": {
+    "erm": {
+      "valid_overall_accuracy": {
+        "mean": 0.4686333437760671,
+        "std": 0.04233643155404975
+      },
+      "valid_balanced_group_accuracy": {
+        "mean": 0.8134201169013977,
+        "std": 0.017977751502621007
+      },
+      "valid_worst_group_accuracy": {
+        "mean": 0.3549489478270213,
+        "std": 0.04985168201843964
+      },
+      "valid_group_AA_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "valid_group_AC_accuracy": {
+        "mean": 0.9466666777928671,
+        "std": 0.01444444748071912
+      },
+      "valid_group_CA_accuracy": {
+        "mean": 0.9520648916562399,
+        "std": 0.010913447109553734
+      },
+      "valid_group_CC_accuracy": {
+        "mean": 0.3549489478270213,
+        "std": 0.04985168201843964
+      },
+      "qmnist_test_overall_accuracy": {
+        "mean": 0.461026668548584,
+        "std": 0.041306973588518994
+      },
+      "qmnist_test_balanced_group_accuracy": {
+        "mean": 0.8092327117919922,
+        "std": 0.016347578399590664
+      },
+      "qmnist_test_worst_group_accuracy": {
+        "mean": 0.34768492976824444,
+        "std": 0.04914800142996026
+      },
+      "qmnist_test_group_AA_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "qmnist_test_group_AC_accuracy": {
+        "mean": 0.9468967119852701,
+        "std": 0.004821303926567472
+      },
+      "qmnist_test_group_CA_accuracy": {
+        "mean": 0.9423491756121317,
+        "std": 0.011826333333386849
+      },
+      "qmnist_test_group_CC_accuracy": {
+        "mean": 0.34768492976824444,
+        "std": 0.04914800142996026
+      },
+      "test_original_flips": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "test_original_correct": {
+        "mean": 0.4610266666666667,
+        "std": 0.04130695986554001
+      },
+      "test_left_flips": {
+        "mean": 0.48202000000000006,
+        "std": 0.03292936075905514
+      },
+      "test_left_correct": {
+        "mean": 0.46127999999999997,
+        "std": 0.0396087465088205
+      },
+      "test_right_flips": {
+        "mean": 0.48910666666666663,
+        "std": 0.02309847902640633
+      },
+      "test_right_correct": {
+        "mean": 0.46334666666666663,
+        "std": 0.04138578177748167
+      },
+      "test_both_flips": {
+        "mean": 0.6705466666666666,
+        "std": 0.04120633608237128
+      },
+      "test_both_correct": {
+        "mean": 0.46020666666666665,
+        "std": 0.042185705319851365
+      }
+    },
+    "jtt": {
+      "valid_overall_accuracy": {
+        "mean": 0.5785000125567118,
+        "std": 0.07024443262052037
+      },
+      "valid_balanced_group_accuracy": {
+        "mean": 0.8319162329037985,
+        "std": 0.033379878382975604
+      },
+      "valid_worst_group_accuracy": {
+        "mean": 0.4983942707379659,
+        "std": 0.08095278011651393
+      },
+      "valid_group_AA_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "valid_group_AC_accuracy": {
+        "mean": 0.9151851733525594,
+        "std": 0.028896002569486417
+      },
+      "valid_group_CA_accuracy": {
+        "mean": 0.9140855272610983,
+        "std": 0.029148451078018868
+      },
+      "valid_group_CC_accuracy": {
+        "mean": 0.4983942707379659,
+        "std": 0.08095278011651393
+      },
+      "qmnist_test_overall_accuracy": {
+        "mean": 0.5701199968655905,
+        "std": 0.0711871584276841
+      },
+      "qmnist_test_balanced_group_accuracy": {
+        "mean": 0.8281868497530619,
+        "std": 0.03530148484844756
+      },
+      "qmnist_test_worst_group_accuracy": {
+        "mean": 0.4891787568728129,
+        "std": 0.08139135299017584
+      },
+      "qmnist_test_group_AA_accuracy": {
+        "mean": 0.9973492423693339,
+        "std": 0.0011478375332844239
+      },
+      "qmnist_test_group_AC_accuracy": {
+        "mean": 0.9234446088473002,
+        "std": 0.035326476551831604
+      },
+      "qmnist_test_group_CA_accuracy": {
+        "mean": 0.9027746518452963,
+        "std": 0.03030630089137558
+      },
+      "qmnist_test_group_CC_accuracy": {
+        "mean": 0.4891787568728129,
+        "std": 0.08139135299017584
+      },
+      "test_original_flips": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "test_original_correct": {
+        "mean": 0.5701200000000001,
+        "std": 0.07118717019238792
+      },
+      "test_left_flips": {
+        "mean": 0.39088666666666666,
+        "std": 0.04075214023009506
+      },
+      "test_left_correct": {
+        "mean": 0.57038,
+        "std": 0.06949993956831907
+      },
+      "test_right_flips": {
+        "mean": 0.3491666666666666,
+        "std": 0.059893526639640544
+      },
+      "test_right_correct": {
+        "mean": 0.5693733333333334,
+        "std": 0.07172803450069806
+      },
+      "test_both_flips": {
+        "mean": 0.5261066666666666,
+        "std": 0.0729316785308917
+      },
+      "test_both_correct": {
+        "mean": 0.5688533333333333,
+        "std": 0.07019686982575032
+      }
+    }
+  }
+}
