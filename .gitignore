@@ -13,3 +13,4 @@ outputs/interventions/checkpoints/
 
 data/qmnist/
 outputs/qmnist_test/retrained/
+outputs/equal_strength/checkpoints/
