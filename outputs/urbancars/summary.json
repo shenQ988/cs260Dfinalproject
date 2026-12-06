@@ -1,0 +1,48 @@
+{
+  "both_rand": {
+    "id_acc_mean": 93.66,
+    "id_acc_std": 1.03,
+    "bg_gap_mean": -2.86,
+    "bg_gap_std": 0.71,
+    "co_obj_gap_mean": -1.0,
+    "co_obj_gap_std": 1.62,
+    "both_gap_mean": -0.6,
+    "both_gap_std": 0.93,
+    "worst_group_acc_mean": 89.07,
+    "worst_group_acc_std": 2.31
+  },
+  "erm": {
+    "id_acc_mean": 97.22,
+    "id_acc_std": 0.32,
+    "bg_gap_mean": -21.49,
+    "bg_gap_std": 0.62,
+    "co_obj_gap_mean": -14.42,
+    "co_obj_gap_std": 1.42,
+    "both_gap_mean": -79.49,
+    "both_gap_std": 1.31,
+    "worst_group_acc_mean": 17.07,
+    "worst_group_acc_std": 1.67
+  },
+  "jtt": {
+    "id_acc_mean": 93.15,
+    "id_acc_std": 0.33,
+    "bg_gap_mean": -8.89,
+    "bg_gap_std": 1.39,
+    "co_obj_gap_mean": -12.88,
+    "co_obj_gap_std": 1.75,
+    "both_gap_mean": -36.75,
+    "both_gap_std": 2.82,
+    "worst_group_acc_mean": 53.87,
+    "worst_group_acc_std": 3.33
+  },
+  "settings": {
+    "arch": "resnet18",
+    "epochs": 10,
+    "seeds": 3,
+    "jtt_up_weight": 100,
+    "jtt_bias_id_epoch": 1,
+    "masks": "torchvision Mask R-CNN (paper: MaskFormer)",
+    "metrics": "test set, at epoch with best validation worst-group accuracy (authors' trainer)",
+    "run_date": "2026-12-05, free Colab T4"
+  }
+}
