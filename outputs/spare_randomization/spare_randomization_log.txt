@@ -1,0 +1,35 @@
+device=mps
+seed=0 stage2 epoch=2/5
+seed=0 stage2 epoch=3/5
+seed=0 stage2 epoch=4/5
+seed=0 stage2 epoch=5/5
+seed=0 valid worst=0.9200
+seed=0 qmnist_test worst=0.9046
+seed=1 stage2 epoch=2/5
+seed=1 stage2 epoch=3/5
+seed=1 stage2 epoch=4/5
+seed=1 stage2 epoch=5/5
+seed=1 valid worst=0.9115
+seed=1 qmnist_test worst=0.9066
+seed=2 stage2 epoch=2/5
+seed=2 stage2 epoch=3/5
+seed=2 stage2 epoch=4/5
+seed=2 stage2 epoch=5/5
+seed=2 valid worst=0.8300
+seed=2 qmnist_test worst=0.8479
+
+mean ± sample std (%)
+       valid overall_accuracy            89.84 ± 3.55
+       valid balanced_group_accuracy     89.87 ± 3.96
+       valid worst_group_accuracy        88.72 ± 4.97
+       valid group_AA_accuracy           89.00 ± 5.20
+       valid group_AC_accuracy           90.93 ± 4.07
+       valid group_CA_accuracy           89.82 ± 3.10
+       valid group_CC_accuracy           89.73 ± 3.52
+ qmnist_test overall_accuracy            89.44 ± 3.61
+ qmnist_test balanced_group_accuracy     89.31 ± 3.48
+ qmnist_test worst_group_accuracy        88.63 ± 3.33
+ qmnist_test group_AA_accuracy           88.73 ± 3.16
+ qmnist_test group_AC_accuracy           89.40 ± 4.00
+ qmnist_test group_CA_accuracy           89.68 ± 3.19
+ qmnist_test group_CC_accuracy           89.43 ± 3.62
