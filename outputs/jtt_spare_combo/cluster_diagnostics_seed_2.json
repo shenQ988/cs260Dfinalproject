@@ -1,0 +1,111 @@
+{
+  "clusters": [
+    {
+      "digit": 0,
+      "num_clusters": 2,
+      "silhouette": 0.7449735999107361,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5637,
+        286
+      ]
+    },
+    {
+      "digit": 1,
+      "num_clusters": 2,
+      "silhouette": 0.8449728488922119,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        6433,
+        309
+      ]
+    },
+    {
+      "digit": 2,
+      "num_clusters": 2,
+      "silhouette": 0.7285552620887756,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        163,
+        5795
+      ]
+    },
+    {
+      "digit": 3,
+      "num_clusters": 2,
+      "silhouette": 0.7400602698326111,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5889,
+        242
+      ]
+    },
+    {
+      "digit": 4,
+      "num_clusters": 2,
+      "silhouette": 0.7802917957305908,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5527,
+        315
+      ]
+    },
+    {
+      "digit": 5,
+      "num_clusters": 2,
+      "silhouette": 0.7438864707946777,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        224,
+        5197
+      ]
+    },
+    {
+      "digit": 6,
+      "num_clusters": 2,
+      "silhouette": 0.7785819172859192,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5636,
+        282
+      ]
+    },
+    {
+      "digit": 7,
+      "num_clusters": 2,
+      "silhouette": 0.7818467020988464,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        312,
+        5953
+      ]
+    },
+    {
+      "digit": 8,
+      "num_clusters": 3,
+      "silhouette": 0.7683911919593811,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5570,
+        106,
+        175
+      ]
+    },
+    {
+      "digit": 9,
+      "num_clusters": 2,
+      "silhouette": 0.786912202835083,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5773,
+        176
+      ]
+    }
+  ],
+  "error_groups": {
+    "AA": 0,
+    "AC": 206,
+    "CA": 439,
+    "CC": 25
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "clusters": [
+    {
+      "digit": 0,
+      "num_clusters": 2,
+      "silhouette": 0.7252506613731384,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5655,
+        268
+      ]
+    },
+    {
+      "digit": 1,
+      "num_clusters": 2,
+      "silhouette": 0.837146520614624,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        6424,
+        318
+      ]
+    },
+    {
+      "digit": 2,
+      "num_clusters": 4,
+      "silhouette": 0.27736008167266846,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        2295,
+        78,
+        158,
+        3427
+      ]
+    },
+    {
+      "digit": 3,
+      "num_clusters": 2,
+      "silhouette": 0.7327909469604492,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        238,
+        5893
+      ]
+    },
+    {
+      "digit": 4,
+      "num_clusters": 2,
+      "silhouette": 0.79020756483078,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        260,
+        5582
+      ]
+    },
+    {
+      "digit": 5,
+      "num_clusters": 2,
+      "silhouette": 0.7445819973945618,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5214,
+        207
+      ]
+    },
+    {
+      "digit": 6,
+      "num_clusters": 2,
+      "silhouette": 0.7898282408714294,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5634,
+        284
+      ]
+    },
+    {
+      "digit": 7,
+      "num_clusters": 2,
+      "silhouette": 0.8168410062789917,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        290,
+        5975
+      ]
+    },
+    {
+      "digit": 8,
+      "num_clusters": 2,
+      "silhouette": 0.7379015684127808,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        310,
+        5541
+      ]
+    },
+    {
+      "digit": 9,
+      "num_clusters": 2,
+      "silhouette": 0.7797941565513611,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        245,
+        5704
+      ]
+    }
+  ],
+  "error_groups": {
+    "AA": 21,
+    "AC": 149,
+    "CA": 370,
+    "CC": 25
+  }
+}

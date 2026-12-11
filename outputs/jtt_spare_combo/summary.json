@@ -1,0 +1,47 @@
+{
+  "eval_split": "valid",
+  "separation_epochs": 1,
+  "upweight_factor": 5.0,
+  "jtt_spare": {
+    "overall_accuracy": {
+      "mean": 0.5595666766166687,
+      "std": 0.036371275875645856
+    },
+    "balanced_group_accuracy": {
+      "mean": 0.833223561445872,
+      "std": 0.012355258397580495
+    },
+    "worst_group_accuracy": {
+      "mean": 0.47068511446317035,
+      "std": 0.04418937790362287
+    },
+    "group_AA_accuracy": {
+      "mean": 0.9933333396911621,
+      "std": 0.00942808142449295
+    },
+    "group_AC_accuracy": {
+      "mean": 0.9492592612902323,
+      "std": 0.0059027184488436
+    },
+    "group_CA_accuracy": {
+      "mean": 0.9196165204048157,
+      "std": 0.019629537074628924
+    },
+    "group_CC_accuracy": {
+      "mean": 0.47068511446317035,
+      "std": 0.04418937790362287
+    }
+  },
+  "mean_sampling_share_and_recall_by_group": {
+    "mass_AA": 0.04003009405518083,
+    "mass_AC": 0.7644648521868281,
+    "mass_CA": 0.18577540394189343,
+    "mass_CC": 0.009729649816097516,
+    "recall_AA": 0.9870518045956643,
+    "recall_AC": 0.6839389860924182,
+    "recall_CA": 0.8004653868528214,
+    "recall_CC": 0.9466666666666667
+  },
+  "implementation_note": "SPARE's Stage 1 and clustering (Algorithm 1 of Yang et al. 2024) with the JTT weighted loss added in Stage 2. The JTT error set is the training images the Stage 1 model misclassifies; batches are drawn with the SPARE probabilities; the same model continues training. Adam, to match our ERM, JTT and SPARE runs.",
+  "validation_note": "No hyperparameter was tuned on the evaluation split. The upweight factor was not tuned; if it is changed, choose it on valid and run qmnist_test once."
+}

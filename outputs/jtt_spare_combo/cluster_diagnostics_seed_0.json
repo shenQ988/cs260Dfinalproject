@@ -1,0 +1,110 @@
+{
+  "clusters": [
+    {
+      "digit": 0,
+      "num_clusters": 2,
+      "silhouette": 0.7451093792915344,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5753,
+        170
+      ]
+    },
+    {
+      "digit": 1,
+      "num_clusters": 2,
+      "silhouette": 0.8602942228317261,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        6456,
+        286
+      ]
+    },
+    {
+      "digit": 2,
+      "num_clusters": 2,
+      "silhouette": 0.684739887714386,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5801,
+        157
+      ]
+    },
+    {
+      "digit": 3,
+      "num_clusters": 2,
+      "silhouette": 0.727989673614502,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        246,
+        5885
+      ]
+    },
+    {
+      "digit": 4,
+      "num_clusters": 2,
+      "silhouette": 0.7970738410949707,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        303,
+        5539
+      ]
+    },
+    {
+      "digit": 5,
+      "num_clusters": 2,
+      "silhouette": 0.755073606967926,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5201,
+        220
+      ]
+    },
+    {
+      "digit": 6,
+      "num_clusters": 2,
+      "silhouette": 0.779342770576477,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5622,
+        296
+      ]
+    },
+    {
+      "digit": 7,
+      "num_clusters": 2,
+      "silhouette": 0.789167582988739,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        6091,
+        174
+      ]
+    },
+    {
+      "digit": 8,
+      "num_clusters": 2,
+      "silhouette": 0.7562230825424194,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        5687,
+        164
+      ]
+    },
+    {
+      "digit": 9,
+      "num_clusters": 2,
+      "silhouette": 0.7945262789726257,
+      "sampling_power": 2.0,
+      "cluster_sizes": [
+        182,
+        5767
+      ]
+    }
+  ],
+  "error_groups": {
+    "AA": 6,
+    "AC": 161,
+    "CA": 362,
+    "CC": 24
+  }
+}
