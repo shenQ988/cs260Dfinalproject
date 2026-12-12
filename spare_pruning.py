@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import json
+import argparse
 from torch.utils.data import DataLoader
 
 from interventions import load_model, magnitude_prune
@@ -35,14 +36,22 @@ from train_erm import choose_device, evaluate
 # interventions.py. We use the checkpoints from the validation run,
 # outputs/spare, so "before" matches the SPARE validation numbers.
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint-dir", default="outputs/spare/checkpoints")
+    parser.add_argument("--prefix", default="spare")
+    parser.add_argument("--output-dir", default="outputs/spare_pruning")
+    args = parser.parse_args()
+
     device = choose_device()
     loader = DataLoader(MultiColorMNIST("data", "valid"), batch_size=512)
-    output_dir = Path("outputs/spare_pruning")
+    # output_dir = Path("outputs/spare_pruning")
+    output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     rows = []
     for seed in (0, 1, 2):
-        path = Path(f"outputs/spare/checkpoints/spare_seed_{seed}.pt")
+        # path = Path(f"outputs/spare/checkpoints/spare_seed_{seed}.pt")
+        path = Path(args.checkpoint_dir) / f"{args.prefix}_seed_{seed}.pt"
         for amount in (0.0, 0.3, 0.5, 0.7):
             model = load_model(path, device)  # reload so each starts unpruned
             actual = magnitude_prune(model, amount) if amount else 0.0
